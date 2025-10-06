@@ -31,11 +31,15 @@ func parsePackage(data string) (int, time.Duration, error) {
 	if err != nil {
 		return 0, 0, errors.New("ошибка: некорректная длительность")
 	}
+
+	if duration <= 0 {
+		return 0, 0, errors.New("некорректная продолжительность")
+	}
+
 	return steps, duration, nil
 }
 
 func DayActionInfo(data string, weight, height float64) string {
-
 	steps, duration, err := parsePackage(data)
 	if err != nil {
 		fmt.Println("Ошибка парсинга:", err)
@@ -50,5 +54,6 @@ func DayActionInfo(data string, weight, height float64) string {
 	if err != nil {
 		return ""
 	}
-	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.", steps, distanceKm, calories)
+
+	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", steps, distanceKm, calories)
 }
